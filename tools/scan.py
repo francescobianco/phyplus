@@ -8,12 +8,15 @@ it only shows devices with PhyPlus manufacturer data (0x0504, e.g. the `PPlusOTA
 updater), addresses starting with C0:00:A1 (this band) and devices without a name;
 --all prints everything.
 """
+import os
 import sys
 import time
 
 import dbus
 import dbus.mainloop.glib
 from gi.repository import GLib
+
+HCI = os.environ.get("HCI", "hci1")  # adattatore BlueZ: hci1 = dongle CSR 00:1A:7D:DA:71:13
 
 PHYPLUS_ID = 0x0504
 
@@ -23,7 +26,7 @@ secs = int(args[0]) if args else 15
 show_all = "--all" in sys.argv
 
 bus = dbus.SystemBus()
-adapter = dbus.Interface(bus.get_object("org.bluez", "/org/bluez/hci0"), "org.bluez.Adapter1")
+adapter = dbus.Interface(bus.get_object("org.bluez", "/org/bluez/" + HCI), "org.bluez.Adapter1")
 adapter.SetDiscoveryFilter({"Transport": "le", "DuplicateData": True})
 seen = set()
 

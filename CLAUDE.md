@@ -11,4 +11,6 @@ sopra (la demo si annuncia come `FH-DEMO`, `C0:00:A1:B1:02:64`). Nato dalla cart
 - Prima di qualunque comando OTA che scrive o cancella, leggere la sezione OTA del `README.md`:
   alcuni comandi (es. `01` nell'updater `PPlusOTA`) cancellano subito la tabella dell'app e il
   banco app.
+- Gli script in `tools/` usano `hci1` (dongle CSR `00:1A:7D:DA:71:13`); un altro adattatore con
+  la variabile `HCI` (es. `HCI=hci0`).
 - `wrish` e `btedge` disturbano l'adattatore: fermarli durante OTA e dump, poi riavviarli.

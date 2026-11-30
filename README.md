@@ -186,6 +186,7 @@ bluetoothctl disconnect C0:00:A1:B1:02:62             # senza questa l'updater r
 ```
 
 Dipendenze: `python3-dbus`, `python3-gi` (BlueZ via D-Bus).
+Gli script usano l'adattatore `hci1` (dongle CSR); per un altro: `HCI=hci0 tools/scan.py 10`.
 
 ## Prossimi passi
 

@@ -111,7 +111,8 @@ Differenze dal sorgente SDK, verificate sul dispositivo:
 - **Build**: `firmware/build.sh [demo]`, SDK e-lab a commit e immagine Docker fissati.
 - **Dopo `04 01` all'updater** serve `bluetoothctl disconnect C0:00:A1:B1:02:62`: l'updater riparte solo alla
   disconnessione e, finché BlueZ resta collegato, il braccialetto sembra sparito da ogni scansione.
-- **Il segnale conta**: a -82 dBm la connessione cade subito, a -65 dBm la OTA riesce. La connessione alla
+- **Il segnale conta**: a -82 dBm la connessione cade subito, a -65 dBm la OTA riesce. Anche troppo vicino
+  non va: a -32 dBm (attaccato al dongle) cade sempre, a -48 dBm riesce al primo colpo (2026-11-30). La connessione alla
   demo fallisce spesso al primo colpo: una scansione subito prima, e ripetere.
 - **Scrittura**: `--confine 0x11000:0x2c000`. L'immagine arriva oggi a `0x27fff`.
 - **Strumenti**: `tools/fh_draw.py` (disegni), `tools/fh_power.py` (batteria e caricatore),

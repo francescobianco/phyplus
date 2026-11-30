@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Draw on the Fit-Here display through the demo firmware (FH-DEMO).
 
-usage: fh_draw.py [--offset X,Y] test | art | clear [RGB565] | image FILE | raw HEX
+usage: fh_draw.py [--offset X,Y] test | bars | art | clear [RGB565] | image FILE | raw HEX
 
   test   frame and coloured corners, to check where the 80x160 glass sits in the panel memory
+  bars   white frame with the eight classic colour bars, to check colours and edges
   art    a drawing made here, no input file
   clear  fills the screen, black by default
   image  scales FILE to 80x160; flat colours send fast, photos need thousands of packets
@@ -129,6 +130,18 @@ def test_pattern(screen):
     screen.rect(4, HEIGHT - 20, 16, 16, blue)
 
 
+def color_bars(screen, border=3):
+    """White frame and the eight classic vertical colour bars inside it."""
+    bars = [0xffff, 0xffe0, 0x07ff, 0x07e0, 0xf81f, 0xf800, 0x001f, 0x0000]
+    screen.rect(0, 0, WIDTH, HEIGHT, 0xffff)
+    inner_w, inner_h = WIDTH - 2 * border, HEIGHT - 2 * border
+    x = border
+    for i, colour in enumerate(bars):
+        right = border + (i + 1) * inner_w // len(bars)
+        screen.rect(x, border, right - x, inner_h, colour)
+        x = right
+
+
 def art():
     """A sun over the sea, and a greeting: flat colours keep it to a few hundred packets."""
     image = Image.new("RGB", (WIDTH, HEIGHT), (10, 20, 70))
@@ -147,7 +160,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--offset", default="26,1", help="glass position in panel memory")
-    parser.add_argument("mode", choices=["test", "art", "clear", "image", "raw"])
+    parser.add_argument("mode", choices=["test", "bars", "art", "clear", "image", "raw"])
     parser.add_argument("value", nargs="?")
     args = parser.parse_args()
     if args.mode in ("image", "raw") and not args.value:
@@ -160,6 +173,8 @@ def main():
         screen.reset()
     if args.mode == "test":
         test_pattern(screen)
+    elif args.mode == "bars":
+        color_bars(screen)
     elif args.mode == "art":
         screen.picture(art())
     elif args.mode == "clear":

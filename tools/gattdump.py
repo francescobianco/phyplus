@@ -6,16 +6,19 @@ usage: gattdump.py <MAC>
 Talks to BlueZ over D-Bus (python3-dbus). If BlueZ does not know the device yet it
 runs a discovery of up to 30 s first. Leaves the device connected.
 """
+import os
 import sys
 import time
 
 import dbus
 
+HCI = os.environ.get("HCI", "hci1")  # adattatore BlueZ: hci1 = dongle CSR 00:1A:7D:DA:71:13
+
 MAC = sys.argv[1]
 bus = dbus.SystemBus()
-path = "/org/bluez/hci0/dev_" + MAC.replace(":", "_")
+path = "/org/bluez/" + HCI + "/dev_" + MAC.replace(":", "_")
 om = dbus.Interface(bus.get_object("org.bluez", "/"), "org.freedesktop.DBus.ObjectManager")
-adapter = dbus.Interface(bus.get_object("org.bluez", "/org/bluez/hci0"), "org.bluez.Adapter1")
+adapter = dbus.Interface(bus.get_object("org.bluez", "/org/bluez/" + HCI), "org.bluez.Adapter1")
 
 
 def objects():

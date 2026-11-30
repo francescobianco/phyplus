@@ -26,6 +26,8 @@ import time
 
 import dbus
 
+HCI = os.environ.get("HCI", "hci1")  # adattatore BlueZ: hci1 = dongle CSR 00:1A:7D:DA:71:13
+
 MAC = "C0:00:A1:B1:02:64"
 CTRL = "4c500002"
 # P01 first: the arrow showed up in the runs with reset on P01
@@ -38,7 +40,7 @@ DEFAULT_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "di
 class Band:
     def __init__(self):
         self.bus = dbus.SystemBus()
-        self.path = "/org/bluez/hci0/dev_" + MAC.replace(":", "_")
+        self.path = "/org/bluez/" + HCI + "/dev_" + MAC.replace(":", "_")
         self.om = dbus.Interface(self.bus.get_object("org.bluez", "/"),
                                  "org.freedesktop.DBus.ObjectManager")
         self.char = None

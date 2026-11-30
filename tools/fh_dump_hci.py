@@ -214,7 +214,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) not in (1, 2):
         sys.exit(__doc__)
-    path, dev = args[0], int(args[1]) if len(args) == 2 else 0
+    path, dev = args[0], int(args[1]) if len(args) == 2 else int(os.environ.get("HCI", "hci1")[3:])
     col = _rx.Collector()
     col.load(path)
     if "--restart-dumper" in sys.argv and not restart_dumper():

@@ -13,6 +13,8 @@ import os
 import sys
 import time
 
+HCI = os.environ.get("HCI", "hci1")  # adattatore BlueZ: hci1 = dongle CSR 00:1A:7D:DA:71:13
+
 FLASH_SIZE = 0x80000
 BLOCK = 24
 BLOCKS = (FLASH_SIZE + BLOCK - 1) // BLOCK
@@ -74,9 +76,9 @@ def run(path):
     col.load(path)
     dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
     bus = dbus.SystemBus()
-    adapter = dbus.Interface(bus.get_object("org.bluez", "/org/bluez/hci0"),
+    adapter = dbus.Interface(bus.get_object("org.bluez", "/org/bluez/" + HCI),
                              "org.bluez.Adapter1")
-    dev_path = "/org/bluez/hci0/dev_" + MAC.replace(":", "_")
+    dev_path = "/org/bluez/" + HCI + "/dev_" + MAC.replace(":", "_")
 
     def take(mdata):
         for company, value in mdata.items():
@@ -94,7 +96,7 @@ def run(path):
     bus.add_signal_receiver(on_change, "PropertiesChanged", "org.freedesktop.DBus.Properties",
                             path=dev_path)
     bus.add_signal_receiver(on_added, "InterfacesAdded", "org.freedesktop.DBus.ObjectManager")
-    adapter_props = dbus.Interface(bus.get_object("org.bluez", "/org/bluez/hci0"),
+    adapter_props = dbus.Interface(bus.get_object("org.bluez", "/org/bluez/" + HCI),
                                    "org.freedesktop.DBus.Properties")
 
     def keep_discovering():

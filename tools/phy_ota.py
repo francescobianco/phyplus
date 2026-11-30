@@ -28,6 +28,8 @@ import dbus
 import dbus.mainloop.glib
 from gi.repository import GLib
 
+HCI = os.environ.get("HCI", "hci1")  # adattatore BlueZ: hci1 = dongle CSR 00:1A:7D:DA:71:13
+
 APP_MAC = "C0:00:A1:B1:02:61"
 UPDATER_NAME = "PPlusOTA"
 
@@ -39,7 +41,7 @@ if not steps:
 MAC = os.environ.get("MAC", APP_MAC)
 
 bus = dbus.SystemBus()
-path = "/org/bluez/hci0/dev_" + MAC.replace(":", "_")
+path = "/org/bluez/" + HCI + "/dev_" + MAC.replace(":", "_")
 dev = bus.get_object("org.bluez", path)
 props = dbus.Interface(dev, "org.freedesktop.DBus.Properties")
 if not props.Get("org.bluez.Device1", "Connected"):

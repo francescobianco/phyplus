@@ -20,6 +20,8 @@ import struct
 import sys
 import time
 
+HCI = os.environ.get("HCI", "hci1")  # adattatore BlueZ: hci1 = dongle CSR 00:1A:7D:DA:71:13
+
 XIP_MIN = 0x11011000       # below this: boot table, app table, MAC, updater
 XIP_BASE = 0x11000000
 SRAM_MIN = 0x1fff0000
@@ -135,7 +137,7 @@ class Updater:
         self.dbus, self.ctx, self.pace = dbus, GLib.MainContext.default(), pace
         dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
         self.bus = dbus.SystemBus()
-        path = "/org/bluez/hci0/dev_" + mac.replace(":", "_")
+        path = "/org/bluez/" + HCI + "/dev_" + mac.replace(":", "_")
         dev = self.bus.get_object("org.bluez", path)
         props = dbus.Interface(dev, "org.freedesktop.DBus.Properties")
         if not props.Get("org.bluez.Device1", "Connected"):
