@@ -1,31 +1,12 @@
-/vendor/
-node_modules/
-npm-debug.log
-yarn-error.log
-
-# Laravel 4 specific
-bootstrap/compiled.php
-app/storage/
-
-# Laravel 5 & Lumen specific
-public/storage
-public/hot
-
-# Laravel 5 & Lumen specific with changed public path
-public_html/storage
-public_html/hot
-
-storage/*.key
+.idea/
+.vscode/
 .env
-Homestead.yaml
-Homestead.json
-/.vagrant
-.phpunit.result.cache
-/.phpunit.cache
+__pycache__/
 
-/public/build
-/storage/pail
-.env.backup
-.env.production
-.phpactor.json
-auth.json
+# Dump della flash in chiaro: in git c'è solo dump-*.tar.gz.gpg
+dump/
+
+# SDK scaricato da firmware/build.sh e prodotti della build
+firmware/vendor/
+firmware/_core/
+firmware/*/_build/
