@@ -134,8 +134,16 @@ diversamente, non sono provati sul dispositivo. Numeri di pin: enum `gpio_pin_e`
 | `P14` | batteria, ADC canale 5, singolo, alta risoluzione, pin flottante | **provato il 2026-11-10** |
 | `P15` | rilevamento caricatore, ingresso con pull-down: 1 = sul caricatore | **provato il 2026-11-10** |
 | `P23` | vibro (noto): lo stock lo spegne come input con pull-down | coerente con la prova fisica |
-| `P18` SDA, `P20` SCL | I2C, dispositivo a `0x19`, probabile accelerometro | indirizzo letto, tipo dedotto |
-| `P32` SDA, `P33` SCL | secondo I2C, senza chiamanti diretti: forse codice inutilizzato | da verificare |
+| `P18` SDA, `P20` SCL | I2C: accelerometro **SC7A20** a `0x19` (registro `0f` = `11`) | **provato il 2026-11-30** (`tools/fh_i2c.py`) |
+| `P32` SDA, `P33` SCL | secondo I2C nel codice stock, senza chiamanti diretti: nessun dispositivo risponde | **provato il 2026-11-30**: codice inutilizzato |
+
+Nessun sensore cardiaco I2C (2026-11-30): la scansione su tutte le coppie dei pin liberi (`P11`,
+`P16`, `P17`, `P18`, `P20`, `P24`, `P26`, `P27`, `P32`, `P33`) trova solo l'SC7A20.
+Nessun LED del battito sui pin liberi: impulsi alti e bassi su ognuno, retro sotto controllo,
+nessuna luce. Neanche alimentando uno alla volta i pin liberi (alto o basso) compare un dispositivo
+I2C durante l'impulso. Restano solo `P07` (test mode), `P09`/`P10` (UART), non provati per
+sicurezza. Come sull'LP715 e sull'LT716, il battito del firmware stock è probabilmente inventato
+(la stringa `SPO2` nel dump è una voce di menu).
 | `P03` | zona touch, attiva alta | **provato il 2026-11-10** |
 
 Batteria: `V_batt ≈ V_adc × 5,5454` (costante `55454` in unità di 0,1 mV, unità dedotta dalle soglie).
