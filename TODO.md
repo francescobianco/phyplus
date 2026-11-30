@@ -3,8 +3,9 @@
 Contesto: [`DOSSIER.md`](DOSSIER.md). Prima di qualunque comando OTA che scrive: sezione OTA del
 [`README.md`](README.md).
 
-**Si riparte da:** provare l'emergenza dopo un avvio normale, poi fase 5 di
-[`TODO_MORSEOS.md`](TODO_MORSEOS.md).
+**Si riparte da:** sul braccialetto c'è MorseOS (`FH-MOS`). Provare TAN, INFO e l'emergenza col tasto
+(fase 5 di
+[`TODO_MORSEOS.md`](TODO_MORSEOS.md)).
 
 ## Prima di iniziare
 

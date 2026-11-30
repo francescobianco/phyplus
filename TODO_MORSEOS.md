@@ -16,7 +16,7 @@ Valgono per ogni flash.
 - Un blocco prima di `app_init` non è recuperabile senza aprirlo: non toccare `lib/core` e controllare
   prima di ogni flash che le sezioni in SRAM non si sovrappongano.
 - Nessuna scrittura o cancellazione della flash dal firmware.
-- Limite di scrittura: `--confine 0x11000:0x2c000`. Sopra `0x27000` si sovrascrive la copia dello stock
+- Limite di scrittura: `--confine 0x11000:0x2d000` (alzato di un settore il 2026-11-30 per MorseOS). Sopra `0x27000` si sovrascrive la copia dello stock
   sul braccialetto, che resta nel dump.
 
 ## Rischi
@@ -62,11 +62,17 @@ Ogni fase è una flash e si chiude solo con la prova indicata.
 
 ### 5. MorseOS di base
 
-- [ ] Strato di compatibilità: `clock_time`, `sleep_us`, tipi `u8`/`u16`/`u32`.
-- [ ] Driver con l'interfaccia di `st7735.h` (`lcd_fill`, `lcd`), sui pin noti.
-- [ ] Portare `core/ui`, `lib/font`, `lib/morse`, attivati da un comando BLE.
-- [ ] Portare `apps/face`, poi `apps/practice` e `apps/info`.
-- [ ] Orologio: impostazione dell'ora via BLE.
+Firmware in `firmware/morseos` (`FH-MOS`, stesso MAC della demo): sorgenti MorseOS copiati identici
+da `lt716` (`mos/`, commit `f5db120`), porting in `port/`. Installato e avviato il 2026-11-30.
+
+- [x] Strato di compatibilità: `clock_time`, `sleep_us`, tipi `u8`/`u16`/`u32` (`port/`).
+- [x] Driver con l'interfaccia di `st7735.h` (`lcd_fill`, `lcd`), sui pin noti. Ruotato di 180°
+      rispetto alla demo (`36` = `c8`): così il testo è dritto col tasto in basso. Verificato.
+- [x] Portare `core/ui`, `lib/font`, `lib/morse`, attivati da un comando BLE (`50 01`).
+- [x] Portare `apps/face`, `apps/practice` e `apps/info`. Il quadrante si vede, dritto.
+- [x] Orologio: impostazione dell'ora via BLE (`51` + secondi dal 1970 in ora locale, little-endian).
+- [x] Batteria e ricarica: sul caricatore `P15` = 1 e la tensione sale (3,35 → 3,58 V). Con un
+      caricatore difettoso `P15` resta 0 e la tensione non si muove: provare prima un altro caricatore.
 - [ ] Prova: la parola TAN apre il menu. Solo dopo, avvio automatico.
 
 ### 6. Consumi
