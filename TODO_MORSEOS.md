@@ -17,7 +17,7 @@ Valgono per ogni flash.
 - Un blocco prima di `app_init` non è recuperabile senza aprirlo: non toccare `lib/core` e controllare
   prima di ogni flash che le sezioni in SRAM non si sovrappongano.
 - Nessuna scrittura o cancellazione della flash dal firmware.
-- Limite di scrittura: `--confine 0x11000:0x2d000` (alzato di un settore il 2026-11-30 per MorseOS). Sopra `0x27000` si sovrascrive la copia dello stock
+- Limite di scrittura: `--confine 0x11000:0x30000` (alzato di un settore il 2026-11-30 per MorseOS, a `0x30000` il 2026-12-01 per gli scacchi; il codice stock arriva a `0x39aff`, da `0x3c000` forse il suo file system). Sopra `0x27000` si sovrascrive la copia dello stock
   sul braccialetto, che resta nel dump.
 
 ## Rischi

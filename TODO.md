@@ -3,9 +3,10 @@
 Contesto: [`DOSSIER.md`](DOSSIER.md). Prima di qualunque comando OTA che scrive: sezione OTA del
 [`README.md`](README.md).
 
-**Si riparte da:** sul braccialetto c'è MorseOS (`FH-MOS`). Provare TAN, INFO e l'emergenza col tasto
-(fase 5 di
-[`TODO_MORSEOS.md`](TODO_MORSEOS.md)).
+**Si riparte da:** sul braccialetto c'è MorseOS 0.8.17-fh4 (`FH-MOS`) con GIOCHI > SCACCHI, installato
+il 2026-12-01 e non ancora provato al polso: aprire SCACCHI, giocare `E4` (tieni premuto per
+confermare), misurare la risposta del motore (limite 1,5 s), leggibilità dei pezzi. Poi TAN, INFO
+e l'emergenza col tasto (fase 5 di [`TODO_MORSEOS.md`](TODO_MORSEOS.md)).
 
 ## Prima di iniziare
 
@@ -15,8 +16,8 @@ Contesto: [`DOSSIER.md`](DOSSIER.md). Prima di qualunque comando OTA che scrive:
 - [ ] Sul nuovo PC: `gpg`, Docker, `bluez`, `python3-dbus`, `python3-gi`.
 - [ ] Sul portatile si usa il Bluetooth di bordo: tenere il braccialetto vicino e controllare RSSI
       (verso -60 dBm) e tenuta del collegamento prima di qualunque scrittura OTA.
-- [ ] Se sono attivi, fermare `wrish` (`systemctl --user stop wrish`) e `btedge`, che sul portatile è
-      un servizio di sistema (`sudo systemctl stop btedge`). A fine lavoro: `start`.
+- [ ] Liberare l'adattatore: `btedge release` (btedge lascia la radio senza fermarsi; chiede sudo da
+      solo). A fine lavoro: `btedge on`.
 - [ ] Controllare che si veda `FH-DEMO`: `tools/scan.py 10`. Se non si vede, batteria scarica.
 
 ## Subito: la rete di sicurezza

@@ -106,15 +106,16 @@ Differenze dal sorgente SDK, verificate sul dispositivo:
 
 - **Dongle**: usare il CSR `00:1A:7D:DA:71:13` (-60 dBm, riceve tutti i frame). Il Barrot
   `04:7F:0E:64:D7:BF` arrivava a -95 dBm, ignora il filtro duplicati e si blocca.
-- **`btedge` e `wrish`** (unità `systemctl --user`) disturbano l'adattatore: con loro attivi era
-  spento e riacceso ogni 23 s sul vecchio dongle. Fermarli durante OTA e dump, poi riavviarli.
+- **`btedge`** (e `wrish`, disinstallato il 2026-12-01) disturbava l'adattatore: era spento e
+  riacceso ogni 23 s sul vecchio dongle. Durante OTA e dump: `btedge release` (servizio di sistema sul
+  portatile; lascia la radio senza fermarsi), poi `btedge on`.
 - **Build**: `firmware/build.sh [demo]`, SDK e-lab a commit e immagine Docker fissati.
 - **Dopo `04 01` all'updater** serve `bluetoothctl disconnect C0:00:A1:B1:02:62`: l'updater riparte solo alla
   disconnessione e, finché BlueZ resta collegato, il braccialetto sembra sparito da ogni scansione.
 - **Il segnale conta**: a -82 dBm la connessione cade subito, a -65 dBm la OTA riesce. Anche troppo vicino
   non va: a -32 dBm (attaccato al dongle) cade sempre, a -48 dBm riesce al primo colpo (2026-11-30). La connessione alla
   demo fallisce spesso al primo colpo: una scansione subito prima, e ripetere.
-- **Scrittura**: `--confine 0x11000:0x2d000`. La demo arriva a `0x27fff`, MorseOS a `0x2c88b`.
+- **Scrittura**: `--confine 0x11000:0x30000`. La demo arriva a `0x27fff`, MorseOS con gli scacchi a `0x2e537`.
 - **Strumenti**: `tools/fh_draw.py` (disegni), `tools/fh_power.py` (batteria e caricatore),
   `tools/fh_keyfind.py` (cambi di livello sui pin candidati).
 - `tools/fh_dump_rx.py` basta con un buon dongle. `fh_dump_hci.py` (sudo) serve solo con quello scadente.

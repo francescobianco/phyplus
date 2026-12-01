@@ -108,7 +108,7 @@ l'ora (secondi dal 1970 in ora locale). Restano `04`, `20`/`22`, `21`, `23`, `25
 
 ```shell
 firmware/build.sh morseos
-tools/phy_flash.py firmware/morseos/ports/fit-here/_build/fh_morseos.hex --confine 0x11000:0x2d000 --yes   # dall'updater
+tools/phy_flash.py firmware/morseos/ports/fit-here/_build/fh_morseos.hex --confine 0x11000:0x30000 --yes   # dall'updater
 ```
 
 `firmware/demo` (verificato il 2026-11-09): si annuncia come `FH-DEMO` a `C0:00:A1:B1:02:64`, il

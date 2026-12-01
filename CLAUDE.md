@@ -17,4 +17,6 @@ sopra (la demo si annuncia come `FH-DEMO`, `C0:00:A1:B1:02:64`). Nato dalla cart
   dossier e documentazione dell'hardware.
 - Gli script in `tools/` usano `hci1` (dongle CSR `00:1A:7D:DA:71:13`); un altro adattatore con
   la variabile `HCI` (es. `HCI=hci0`).
-- `wrish` e `btedge` disturbano l'adattatore: fermarli durante OTA e dump, poi riavviarli.
+- `btedge` disturba l'adattatore durante OTA e dump. Non va fermato: `btedge release` gli fa lasciare
+  la radio, `btedge on` gliela restituisce. (`wrish`, che faceva lo stesso danno, è stato disinstallato
+  il 2026-12-01: btedge lo sostituisce.)
