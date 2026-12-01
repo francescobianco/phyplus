@@ -1,7 +1,8 @@
 # MorseOS sul Fit-Here: piano
 
-Porting da `../lt716/firmware/morseos`. Prima di iniziare rileggere
-`../lt716/firmware/morseos/INCIDENTE-0.5.5.md` e la sezione OTA del [`README.md`](README.md).
+Il codice di MorseOS sta nel repository `morseos`, qui submodule in `firmware/morseos`; il port del
+Fit-Here è in `firmware/morseos/ports/fit-here`. Prima di iniziare rileggere
+`firmware/morseos/docs/INCIDENTE-0.5.5.md` e la sezione OTA del [`README.md`](README.md).
 
 ## Regole
 
@@ -62,8 +63,10 @@ Ogni fase è una flash e si chiude solo con la prova indicata.
 
 ### 5. MorseOS di base
 
-Firmware in `firmware/morseos` (`FH-MOS`, stesso MAC della demo): sorgenti MorseOS copiati identici
-da `lt716` (`mos/`, commit `f5db120`), porting in `port/`. Installato e avviato il 2026-11-30.
+Firmware in `firmware/morseos/ports/fit-here` (`FH-MOS`, stesso MAC della demo): i sorgenti MorseOS
+sono quelli in cima al repository `morseos` (identici a `lt716` `e3709b7`), il porting in `port/`.
+Installato e avviato il 2026-11-30. Dal 2026-12-01 `morseos` è un submodule: stessa immagine, byte per
+byte.
 
 - [x] Strato di compatibilità: `clock_time`, `sleep_us`, tipi `u8`/`u16`/`u32` (`port/`).
 - [x] Driver con l'interfaccia di `st7735.h` (`lcd_fill`, `lcd`), sui pin noti. Ruotato di 180°

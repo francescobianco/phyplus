@@ -1,0 +1,4 @@
+[submodule "firmware/morseos"]
+	path = firmware/morseos
+	url = https://github.com/francescobianco/morseos
+	branch = main

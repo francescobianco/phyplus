@@ -11,6 +11,10 @@ sopra (la demo si annuncia come `FH-DEMO`, `C0:00:A1:B1:02:64`). Nato dalla cart
 - Prima di qualunque comando OTA che scrive o cancella, leggere la sezione OTA del `README.md`:
   alcuni comandi (es. `01` nell'updater `PPlusOTA`) cancellano subito la tabella dell'app e il
   banco app.
+- **MorseOS non si modifica qui**: `firmware/morseos` è un submodule del repository `morseos`
+  (copia locale in `../morseos`). Il codice portabile e il port `ports/fit-here` si cambiano lì, si fa
+  il commit, poi qui si aggiorna il puntatore del submodule. Qui restano strumenti, OTA, dump,
+  dossier e documentazione dell'hardware.
 - Gli script in `tools/` usano `hci1` (dongle CSR `00:1A:7D:DA:71:13`); un altro adattatore con
   la variabile `HCI` (es. `HCI=hci0`).
 - `wrish` e `btedge` disturbano l'adattatore: fermarli durante OTA e dump, poi riavviarli.

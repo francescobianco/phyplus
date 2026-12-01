@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Software I2C on the Fit-Here through FH-MOS (commands 60..62 of firmware/morseos/main.c).
+"""Software I2C on the Fit-Here through FH-MOS (commands 60..62 of
+firmware/morseos/ports/fit-here/main.c).
 
 usage: fh_i2c.py OP [OP ...]      all in one connection
   scan:SDA:SCL                  devices that answer, e.g. scan:18:20

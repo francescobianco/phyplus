@@ -99,13 +99,16 @@ Riferimenti: sorgenti SDK in
 
 ## Firmware nostro
 
-`firmware/morseos` (installato il 2026-11-30): MorseOS con la rete di sicurezza della demo. Si annuncia
+`firmware/morseos` (installato il 2026-11-30): MorseOS con la rete di sicurezza della demo. È un
+submodule del repository [`morseos`](https://github.com/francescobianco/morseos), dove si trova tutto
+il codice di MorseOS; il port per questo chip è in `firmware/morseos/ports/fit-here` (`main.c`,
+`port/`). Dopo un clone: `git submodule update --init` (lo fa anche `build.sh morseos`). Si annuncia
 come `FH-MOS` allo stesso MAC. MorseOS non parte all'avvio: `50 01` lo avvia, `51 t0 t1 t2 t3` imposta
 l'ora (secondi dal 1970 in ora locale). Restano `04`, `20`/`22`, `21`, `23`, `25`, `7f`, `40`–`45`.
 
 ```shell
 firmware/build.sh morseos
-tools/phy_flash.py firmware/morseos/_build/fh_morseos.hex --confine 0x11000:0x2d000 --yes   # dall'updater
+tools/phy_flash.py firmware/morseos/ports/fit-here/_build/fh_morseos.hex --confine 0x11000:0x2d000 --yes   # dall'updater
 ```
 
 `firmware/demo` (verificato il 2026-11-09): si annuncia come `FH-DEMO` a `C0:00:A1:B1:02:64`, il

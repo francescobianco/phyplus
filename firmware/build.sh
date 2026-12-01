@@ -1,6 +1,7 @@
 #!/bin/sh
 # Build the dumper with e-lab's PHY6222 SDK, pinned, in its Docker image.
-# Output: dumper/_build/fh_dumper.hex; with demo or morseos: that firmware instead
+# Output: dumper/_build/fh_dumper.hex; with demo: demo/_build/fh_demo.hex; with morseos:
+# morseos/ports/fit-here/_build/fh_morseos.hex
 #
 # Everything is linked into SRAM, code included ("flash" in the linker script is redirected to
 # 0x1fff9000): this updater refuses the XIP partition with error 0x10. With
@@ -20,9 +21,15 @@ if [ ! -d "$VENDOR/.git" ]; then
     git -C "$VENDOR" checkout -q FETCH_HEAD
 fi
 
+# morseos: the Fit-Here port in the morseos submodule (github.com/francescobianco/morseos)
+if [ "$1" = morseos ] && [ ! -f morseos/ports/fit-here/Makefile ]; then
+    git submodule update --init morseos
+fi
 if [ "$1" = demo ] || [ "$1" = morseos ]; then
-    rm -rf "$1/_build"
-    docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/w -w "/w/$1" "$IMAGE" \
+    dir=$1
+    [ "$1" = morseos ] && dir=morseos/ports/fit-here
+    rm -rf "$dir/_build"
+    docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/w -w "/w/$dir" "$IMAGE" \
         make -j8 "MK=/w/$VENDOR/sdk/phy6222.mk"
     exit
 fi
