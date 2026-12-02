@@ -105,6 +105,11 @@ il codice di MorseOS; il port per questo chip è in `firmware/morseos/ports/fit-
 `port/`). Dopo un clone: `git submodule update --init` (lo fa anche `build.sh morseos`). Si annuncia
 come `FH-MOS` allo stesso MAC. MorseOS non parte all'avvio: `50 01` lo avvia, `51 t0 t1 t2 t3` imposta
 l'ora (secondi dal 1970 in ora locale). Restano `04`, `20`/`22`, `21`, `23`, `25`, `7f`, `40`–`45`.
+Dalla 0.8.17-fh5 (compilata il 2026-12-02, non ancora installata) le sveglie: `52 hh mm dd` aggiunge o
+cambia (giorni: bit 0 lunedì … bit 6 domenica, `7f` tutti, `00` una volta), `53 hh mm` toglie, `54`
+le toglie tutte, `55` le elenca. Al massimo 8, in RAM: si perdono al reset. Dal PC:
+`tools/fh_alarms.py 07:00 MON FRI`, `tools/fh_alarms.py -07:00`, `tools/fh_alarms.py` per l'elenco
+(imposta anche l'ora).
 
 ```shell
 firmware/build.sh morseos

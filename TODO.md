@@ -3,9 +3,23 @@
 Contesto: [`DOSSIER.md`](DOSSIER.md). Prima di qualunque comando OTA che scrive: sezione OTA del
 [`README.md`](README.md).
 
-**Si riparte da:** sul braccialetto c'è MorseOS 0.8.17-fh4 (`FH-MOS`) con GIOCHI > SCACCHI, installato
-il 2026-12-01 e non ancora provato al polso: aprire SCACCHI, giocare `E4` (tieni premuto per
-confermare), misurare la risposta del motore (limite 1,5 s), leggibilità dei pezzi. Poi TAN, INFO
+**Si riparte da (2026-12-02 sera):** sul braccialetto c'è ancora MorseOS 0.8.17-fh4. La **fh5** (sveglie,
+comandi `52`–`55`, `tools/fh_alarms.py`) è compilata, nel submodule e provata a vuoto con `phy_flash.py`,
+ma **non installata**. Piano deciso: due OTA separate, prima la fh5 (solo sveglie, MorseOS ancora con
+`50 01`), prova di una sveglia al polso, poi la fh6 con l'avvio automatico di MorseOS (`want_mos = true`
+in fondo ad `app_init`). Il dump è ripristinato su Yoga7.
+
+**Batteria, da guardare prima dell'OTA:** dopo lo spegnimento per batteria scarica il braccialetto
+segnava 3,95 V alle 22:00 e 3,82 V alle 22:17, sempre con `P15` = 0 anche se era "in carica": la carica
+non arriva (contatti o caricatore, vedi fase 5 di `TODO_MORSEOS.md`). Non fare OTA sotto ~3,7 V.
+Il consumo alto viene dalla CPU sempre accesa (`PWR_MODE_NO_SLEEP`) e dall'annuncio ogni 100 ms: è la
+fase 6, da fare con le regole di `docs/INCIDENTE-0.5.5.md` (sospensione attivata da comando BLE).
+
+**Collegamento su Yoga7 (`hci0`):** con `btedge` in `released` i tool falliscono lo stesso con
+`le-connection-abort-by-local`. Funziona collegarsi prima con
+`bluetoothctl --timeout 20 connect C0:00:A1:B1:02:64`, poi lanciare il tool (`HCI=hci0`).
+
+Ancora da provare al polso con la fh4: SCACCHI (`E4`, risposta del motore entro 1,5 s), TAN, INFO
 e l'emergenza col tasto (fase 5 di [`TODO_MORSEOS.md`](TODO_MORSEOS.md)).
 
 ## Prima di iniziare
