@@ -15,6 +15,8 @@ import dbus
 HCI = os.environ.get("HCI", "hci1")  # adattatore BlueZ: hci1 = dongle CSR 00:1A:7D:DA:71:13
 
 MAC = sys.argv[1]
+# explicit signature: after a read that times out dbus-python can no longer guess it from {}
+NO_OPTIONS = dbus.Dictionary({}, signature="sv")
 bus = dbus.SystemBus()
 path = "/org/bluez/" + HCI + "/dev_" + MAC.replace(":", "_")
 om = dbus.Interface(bus.get_object("org.bluez", "/"), "org.freedesktop.DBus.ObjectManager")
@@ -62,7 +64,7 @@ for p, ifaces in sorted(objects().items()):
         if "read" in flags:
             try:
                 v = bytes(dbus.Interface(bus.get_object("org.bluez", p),
-                                         "org.bluez.GattCharacteristic1").ReadValue({}))
+                                         "org.bluez.GattCharacteristic1").ReadValue(NO_OPTIONS))
                 val = v.hex() + "  " + repr(v)
             except dbus.DBusException as e:
                 val = "ERR " + str(e)[:60]
@@ -73,7 +75,7 @@ for p, ifaces in sorted(objects().items()):
         if str(desc).startswith("00002901"):   # user description: readable text
             try:
                 val = repr(bytes(dbus.Interface(bus.get_object("org.bluez", p),
-                                                "org.bluez.GattDescriptor1").ReadValue({})))
+                                                "org.bluez.GattDescriptor1").ReadValue(NO_OPTIONS)))
             except dbus.DBusException as e:
                 val = "ERR " + str(e)[:60]
         print("      DESC", desc, val)
